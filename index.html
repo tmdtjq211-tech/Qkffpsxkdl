@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>발렌타인 행운 뽑기</title>
+    <style>
+        /* 모바일 화면에 맞춘 깔끔한 디자인 */
+        body { 
+            font-family: 'Pretendard', 'Malgun Gothic', sans-serif; 
+            text-align: center; 
+            background-color: #fff0f5; /* 연한 핑크색 배경 */
+            color: #333; 
+            margin: 0; 
+            padding: 60px 20px; 
+        }
+        h1 { color: #e84393; font-size: 26px; margin-bottom: 10px; }
+        p { font-size: 16px; margin-bottom: 40px; color: #636e72; line-height: 1.4; }
+        
+        /* 카드 디자인 */
+        .card-container { display: flex; justify-content: center; gap: 15px; margin-bottom: 30px; }
+        .card { 
+            width: 90px; height: 120px; 
+            background-color: #fd79a8; 
+            border-radius: 12px; 
+            display: flex; align-items: center; justify-content: center; 
+            font-size: 45px; color: white; 
+            cursor: pointer; 
+            box-shadow: 0 6px 12px rgba(253, 121, 168, 0.3); 
+            transition: transform 0.2s, background-color 0.2s; 
+        }
+        .card:active { transform: scale(0.9); background-color: #e84393; } /* 누를 때 쏙 들어가는 효과 */
+        
+        /* 결과창 (처음엔 숨김) */
+        #result-box { 
+            display: none; 
+            background: white; 
+            padding: 25px 20px; 
+            border-radius: 15px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1); 
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+        }
+        @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        
+        .fortune-text { font-size: 22px; font-weight: bold; color: #e84393; margin-bottom: 15px; }
+        .dev-message { font-size: 15px; color: #2d3436; margin-bottom: 25px; line-height: 1.6; word-break: keep-all; }
+        .highlight { font-weight: bold; color: #d63031; background-color: #ffeaa7; padding: 2px 5px; border-radius: 3px; }
+        
+        /* 버튼 디자인 */
+        .btn { 
+            background-color: #e84393; 
+            color: white; 
+            padding: 14px 28px; 
+            text-decoration: none; 
+            border-radius: 30px; 
+            font-weight: bold; 
+            font-size: 16px;
+            display: inline-block; 
+            box-shadow: 0 4px 6px rgba(232, 67, 147, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>💝 발렌타인데이 미니 이벤트</h1>
+    <p>초콜릿을 받으셨군요!<br>가장 끌리는 상자를 하나 터치해보세요.</p>
+
+    <div class="card-container" id="cards">
+        <div class="card" onclick="pickCard()">🎁</div>
+        <div class="card" onclick="pickCard()">🍫</div>
+        <div class="card" onclick="pickCard()">💌</div>
+    </div>
+
+    <div id="result-box">
+        <div class="fortune-text" id="fortune"></div>
+        <div class="dev-message">
+            축하합니다! 오늘 하루 기분 좋은 일이 생길 거예요.<br><br>
+            참, 저는 이 사이트를 직접 코딩하고 보드게임을 기획하는 <span class="highlight">1인 개발자</span>입니다. 
+            디자인은 투박해도 게임성만큼은 정말 자신 있거든요!<br><br>
+            현재 <b>60인 테스트 데이터</b>를 모으고 있는데, 딱 1분만 시간 내어 제 보드게임 평가를 도와주실 수 있나요?
+        </div>
+        <a href="#" class="btn" onclick="showGame()">네, 도와드릴게요!</a>
+    </div>
+
+    <script>
+        // 랜덤 행운 멘트들
+        const fortunes = [
+            "올해는 뜻밖의 행운이 찾아옵니다! ✨",
+            "조만간 기분 좋은 소식을 듣게 될 거예요! 🍀",
+            "오늘 하루, 완벽한 타이밍이 당신을 돕습니다! 🎯",
+            "생각지도 못한 곳에서 행운이 터집니다! 🎉"
+        ];
+
+        function pickCard() {
+            // 랜덤 멘트 뽑기
+            const randomFortune = fortunes[Math.floor(Math.random() * fortunes.length)];
+            
+            // 텍스트 넣고 결과창 띄우기
+            document.getElementById('fortune').innerText = randomFortune;
+            document.getElementById('result-box').style.display = 'block';
+            
+            // 누른 카드들은 화면에서 숨기기
+            document.getElementById('cards').style.display = 'none';
+        }
+
+        // 버튼 클릭 시 액션 (상대방이 동의했을 때)
+        function showGame() {
+            alert("정말 감사합니다! 제가 가방에서 카드를 꺼내서 보여드릴게요.");
+            // 나중에 여기에 구글 폼 링크를 넣으려면 아래 코드를 씁니다.
+            // window.location.href = "구글폼_링크주소";
+        }
+    </script>
+</body>
+</html>
